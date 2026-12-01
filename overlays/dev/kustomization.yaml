@@ -4,9 +4,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: staybook-dev
 resources:
-  - ../../base/staybook
-  - sealed-secrets.yaml
+- ../../base/staybook
+- sealed-secrets.yaml
 images:
-  - name: staybook-front
-    newName: ghcr.io/youssef-esgi/staybook-front-tp3
-    newTag: sha-36e02de
+- name: staybook-front
+  newName: ghcr.io/youssef-esgi/staybook-front-tp3
+  newTag: sha-2f68cdb
