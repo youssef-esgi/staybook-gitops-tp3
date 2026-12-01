@@ -8,4 +8,5 @@ resources:
   - sealed-secrets.yaml
 images:
   - name: staybook-front
-    newTag: v1
+    newName: ghcr.io/youssef-esgi/staybook-front-tp3
+    newTag: sha-36e02de
