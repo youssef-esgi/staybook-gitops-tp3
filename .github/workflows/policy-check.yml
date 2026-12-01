@@ -31,11 +31,15 @@ jobs:
 
       - name: Règles Kyverno (les mêmes que dans le cluster)
         run: |
+          # la vérification de signature (ImageValidatingPolicy) a besoin du registre et épingle les empreintes :
+          # elle reste le travail du cluster. Ici, on rejoue les règles de validation et de mutation.
+          mkdir -p regles
+          cp $(grep -L 'kind: ImageValidatingPolicy' policies/*.yaml) regles/
           for env in dev prod; do
             echo "::group::Kyverno — $env"
-            docker run --rm -v "$PWD/policies:/policies:ro" -v "$PWD/rendu:/rendu:ro" \
+            docker run --rm -v "$PWD/regles:/regles:ro" -v "$PWD/rendu:/rendu:ro" \
               ghcr.io/kyverno/kyverno-cli:v1.20.0 \
-              apply /policies --resource "/rendu/$env.yaml" --remove-color
+              apply /regles --resource "/rendu/$env.yaml" --remove-color
             echo "::endgroup::"
           done
 
