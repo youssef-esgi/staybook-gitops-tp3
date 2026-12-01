@@ -17,6 +17,9 @@ spec:
   evaluation:
     background:
       enabled: false
+  validationConfigurations:
+    mutateDigest: false               # ne pas réécrire l'image (tag → empreinte) : Argo CD y verrait un écart avec Git
+    verifyDigest: false
   matchConstraints:
     namespaceSelector:
       matchExpressions:
